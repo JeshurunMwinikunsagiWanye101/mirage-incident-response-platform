@@ -1,0 +1,21 @@
+Mirage Incident Response Platform — demonstration (synthetic data only)
+
+LOGIN analyst -> HTTP 200 role=analyst
+CREATE #1 [HIGH] Suspicious account activity — repeated failed logins
+  IOC ip=203.0.113.66 enrichment_risk=high
+  IOC domain=evil-c2.example.lab enrichment_risk=high
+CREATE #2 [HIGH] Potentially compromised endpoint — suspicious process chain
+  IOC sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 enrichment_risk=high
+CREATE #3 [CRITICAL] Suspicious email activity — credential phishing lures
+  IOC domain=bad-payload.example.lab enrichment_risk=high
+CREATE #4 [MEDIUM] Unusual network event — large egress to new external IP
+  IOC ip=198.51.100.23 enrichment_risk=unknown
+CREATE #5 [MEDIUM] Policy violation — shared test account used outside window
+TRANSITION #1 -> IN_TRIAGE: HTTP 200
+TRANSITION #1 -> INVESTIGATING: HTTP 200
+ESCALATE #1 -> ESCALATED: HTTP 200 severity=HIGH
+CLOSE-TEST #5: NEW->IN_TRIAGE->INVESTIGATING->FALSE_POSITIVE: HTTP 200
+RBAC viewer create incident -> HTTP 403 (expected 403)
+STATS {"incidents": 5, "iocs": 5, "open": 4, "by_status": {"ESCALATED": 1, "FALSE_POSITIVE": 1, "NEW": 3}, "by_severity": {"CRITICAL": 1, "HIGH": 2, "MEDIUM": 2}}
+REPORT incident #1 written: evidence/sample-incident-report.md (841 chars)
+DASHBOARD GET / -> HTTP 200 contains_table=True
