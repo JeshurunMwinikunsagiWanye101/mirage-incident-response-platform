@@ -1,0 +1,61 @@
+[
+  {
+    "title": "Suspicious account activity — repeated failed logins",
+    "description": "Synthetic telemetry: 14 failed logins for account j.adjei in 10 minutes followed by one success from a new synthetic source IP.",
+    "category": "account_compromise",
+    "impact": 4,
+    "likelihood": 4,
+    "assignee": "analyst",
+    "mitre_techniques": "T1110.001,T1078",
+    "iocs": [
+      {"type": "ip", "value": "203.0.113.66", "confidence": "high"},
+      {"type": "domain", "value": "evil-c2.example.lab", "confidence": "medium"}
+    ]
+  },
+  {
+    "title": "Potentially compromised endpoint — suspicious process chain",
+    "description": "Synthetic Sysmon-like telemetry: office application spawning a scripting host with encoded command line (training data only; no payload).",
+    "category": "malware",
+    "impact": 5,
+    "likelihood": 3,
+    "assignee": "analyst",
+    "mitre_techniques": "T1059.001,T1203",
+    "iocs": [
+      {"type": "sha256", "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "confidence": "medium"}
+    ]
+  },
+  {
+    "title": "Suspicious email activity — credential phishing lures",
+    "description": "Synthetic mailbox telemetry: multiple users received lookalike-domain password-reset lures; no credentials were entered (training scenario).",
+    "category": "phishing",
+    "impact": 4,
+    "likelihood": 5,
+    "assignee": "analyst",
+    "mitre_techniques": "T1566.002",
+    "iocs": [
+      {"type": "domain", "value": "bad-payload.example.lab", "confidence": "high"}
+    ]
+  },
+  {
+    "title": "Unusual network event — large egress to new external IP",
+    "description": "Synthetic proxy telemetry: workstation uploaded an unusually large volume to a first-seen external address overnight.",
+    "category": "network_anomaly",
+    "impact": 5,
+    "likelihood": 2,
+    "assignee": null,
+    "mitre_techniques": "T1041,T1071.001",
+    "iocs": [
+      {"type": "ip", "value": "198.51.100.23", "confidence": "low"}
+    ]
+  },
+  {
+    "title": "Policy violation — shared test account used outside window",
+    "description": "Synthetic directory telemetry: shared laboratory account exercised outside its approved window; likely process issue.",
+    "category": "policy_violation",
+    "impact": 2,
+    "likelihood": 3,
+    "assignee": "viewer",
+    "mitre_techniques": "T1078",
+    "iocs": []
+  }
+]
