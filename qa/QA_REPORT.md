@@ -27,3 +27,10 @@ G1 PASS · G2 PASS · G3 PASS (10 tests) · G4 PASS (RBAC/auth verified live in 
 ## Decision
 
 **CONDITIONAL PASS** — no CRITICAL/HIGH findings remain.
+
+## Addendum — Post-audit remediation (2026-12-27)
+
+- SEC-01: removed coded default passwords; Settings.from_env now reads IR_*_PASSWORD env vars (or explicit test/demo injection) and require_seed_passwords() fails fast before DB connect. Regression: test_missing_seed_passwords_fail_fast.
+- SEC-02: sessions carry expires_at (migration for existing DBs; TTL env-configurable); login throttling with lockout (429). Regressions: test_session_expiry_enforced, test_login_throttling_locks_out.
+- Verification: pytest 13 passed (10 original + 3 new); ruff clean (src tests scripts); bandit -r src clean; demo runs green. Evidence refreshed under evidence/.
+
