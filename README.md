@@ -41,6 +41,12 @@ python scripts/run_demo.py
 ```
 Evidence: [evidence/demo-transcript.txt](evidence/demo-transcript.txt) · [evidence/sample-incident-report.md](evidence/sample-incident-report.md)
 
+### Screenshot — incident dashboard (seeded synthetic data)
+
+![Incident Response dashboard — incidents table with severity and status](docs/screenshots/dashboard.png)
+
+*Genuine capture from the running application seeded with the bundled synthetic incidents.*
+
 ## Testing
 ```powershell
 python -m pytest -q
